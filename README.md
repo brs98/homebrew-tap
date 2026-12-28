@@ -3,7 +3,7 @@
 [RiceKit](https://ricekit.app) brings tiling, a bar, window borders and themes to your Mac.
 
 ```sh
-brew install --cask brs98/ricekit/ricekit
+brew install --cask brs98/tap/ricekit
 ```
 
 RiceKit updates itself, so `brew upgrade` leaves it alone.
