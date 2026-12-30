@@ -17,6 +17,9 @@ cask "ricekit" do
 
   app "RiceKit.app"
 
+  # com.ricekit.dock is not here: these steps also run for an upgrade and a
+  # reinstall, and while RiceKit's Dock is on the Dock of macOS is put away.
+  # Ending it would leave the Mac without a Dock.
   uninstall launchctl: [
               "com.ricekit.daemon",
               "com.ricekit.shell",
@@ -27,12 +30,15 @@ cask "ricekit" do
               "com.ricekit.widgets",
             ]
 
-  zap trash: [
-    "~/.config/ricekit",
-    "~/Library/Caches/com.ricekit.app",
-    "~/Library/Preferences/com.ricekit.app.plist",
-    "~/Library/Preferences/com.ricekit.widgets.plist",
-    "~/Library/Saved Application State/com.ricekit.widgets.savedState",
-    "~/Library/WebKit/com.ricekit.app",
-  ]
+  zap delete: "/usr/local/bin/ricekit",
+      trash:  [
+        "~/.config/ricekit",
+        "~/Library/Caches/com.ricekit.app",
+        "~/Library/LaunchAgents/RiceKit.plist",
+        "~/Library/Preferences/com.ricekit.app.plist",
+        "~/Library/Preferences/com.ricekit.dock.plist",
+        "~/Library/Preferences/com.ricekit.widgets.plist",
+        "~/Library/Saved Application State/com.ricekit.widgets.savedState",
+        "~/Library/WebKit/com.ricekit.app",
+      ]
 end
