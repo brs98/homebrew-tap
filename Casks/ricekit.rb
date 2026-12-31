@@ -1,6 +1,6 @@
 cask "ricekit" do
-  version "0.5.2"
-  sha256 "aececde44189775826e8c504b0143c6de755b7a28a97c4039236bddfbd04b3b5"
+  version "0.5.3"
+  sha256 "f0284c1aae54c8a30f69e890d5cd0b40a68a566d26696cceff5b9b60d9737e2c"
 
   url "https://github.com/brs98/ricekit-releases/releases/download/v#{version}/RiceKit_#{version}_universal.dmg"
   name "RiceKit"
