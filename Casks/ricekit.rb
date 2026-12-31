@@ -1,6 +1,6 @@
 cask "ricekit" do
-  version "0.5.1"
-  sha256 "2e8eab3b800a240890850065643912a2d797589b0ebbc32cc79f5c0af4dbe5b5"
+  version "0.5.2"
+  sha256 "aececde44189775826e8c504b0143c6de755b7a28a97c4039236bddfbd04b3b5"
 
   url "https://github.com/brs98/ricekit-releases/releases/download/v#{version}/RiceKit_#{version}_universal.dmg"
   name "RiceKit"
@@ -17,6 +17,10 @@ cask "ricekit" do
 
   app "RiceKit.app"
 
+  # com.ricekit.dock is not here: it sees that the app is gone, brings the Dock
+  # of macOS back as it was, and ends. Ended before that, it could not. These
+  # steps also run for an upgrade, where RiceKit's Dock has to stay on; it waits
+  # a minute for the new app.
   uninstall launchctl: [
               "com.ricekit.daemon",
               "com.ricekit.shell",
@@ -30,7 +34,9 @@ cask "ricekit" do
   zap trash: [
     "~/.config/ricekit",
     "~/Library/Caches/com.ricekit.app",
+    "~/Library/LaunchAgents/RiceKit.plist",
     "~/Library/Preferences/com.ricekit.app.plist",
+    "~/Library/Preferences/com.ricekit.dock.plist",
     "~/Library/Preferences/com.ricekit.widgets.plist",
     "~/Library/Saved Application State/com.ricekit.widgets.savedState",
     "~/Library/WebKit/com.ricekit.app",
