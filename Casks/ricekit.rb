@@ -31,14 +31,16 @@ cask "ricekit" do
               "com.ricekit.widgets",
             ]
 
-  zap trash: [
-    "~/.config/ricekit",
-    "~/Library/Caches/com.ricekit.app",
-    "~/Library/LaunchAgents/RiceKit.plist",
-    "~/Library/Preferences/com.ricekit.app.plist",
-    "~/Library/Preferences/com.ricekit.dock.plist",
-    "~/Library/Preferences/com.ricekit.widgets.plist",
-    "~/Library/Saved Application State/com.ricekit.widgets.savedState",
-    "~/Library/WebKit/com.ricekit.app",
-  ]
+  # The command for Terminal, which RiceKit links when asked to.
+  zap delete: "/usr/local/bin/ricekit",
+      trash:  [
+        "~/.config/ricekit",
+        "~/Library/Caches/com.ricekit.app",
+        "~/Library/LaunchAgents/RiceKit.plist",
+        "~/Library/Preferences/com.ricekit.app.plist",
+        "~/Library/Preferences/com.ricekit.dock.plist",
+        "~/Library/Preferences/com.ricekit.widgets.plist",
+        "~/Library/Saved Application State/com.ricekit.widgets.savedState",
+        "~/Library/WebKit/com.ricekit.app",
+      ]
 end
